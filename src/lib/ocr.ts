@@ -1,5 +1,6 @@
 /** Moteur OCR Tesseract.js, servi localement depuis /ocr (aucun CDN requis). */
 import { createWorker, OEM, PSM, type Worker } from 'tesseract.js';
+import { Capacitor } from '@capacitor/core';
 
 export interface OcrLine {
   text: string;
@@ -30,7 +31,8 @@ async function getWorker(langs: string[]) {
     workerPath: base + 'worker.min.js',
     corePath: base + 'core',
     langPath: base + 'lang',
-    gzip: true,
+    // Dans l'APK, Android décompresse les .gz et retire l'extension : on y lit les fichiers bruts
+    gzip: !Capacitor.isNativePlatform(),
     workerBlobURL: false,
     logger: (m) => progressCb?.(m.progress, m.status),
   });
