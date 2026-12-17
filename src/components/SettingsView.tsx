@@ -71,15 +71,15 @@ export function SettingsView({ settings, onChange }: { settings: AppSettings; on
             finally { setTesting(false); }
           }}>{testing ? <Loader2 className="size-4 animate-spin" /> : 'Tester'}</button>
         </div>
-        <p className="mt-2 text-xs text-navy-400">La clé est stockée uniquement dans ce navigateur et envoyée directement à l'API Anthropic. Créez-en une sur console.anthropic.com. Chaque analyse est facturée sur votre compte Anthropic.</p>
+        <p className="mt-2 text-xs text-navy-400">La clé est stockée uniquement dans ce navigateur et envoyée directement à l'API Anthropic. Créez-en une sur platform.claude.com. Chaque analyse est facturée sur votre compte Anthropic.</p>
       </section>
 
       <section className="card mt-6 p-5 sm:p-6">
         <h2 className="flex items-center gap-2 font-semibold"><Database className="size-5 text-teal-500" /> Données {usage && <span className="ml-auto text-sm font-normal text-navy-400">{usage}</span>}</h2>
         <p className="mt-1 text-sm text-navy-500">Les livres et images sont enregistrés localement (IndexedDB). Faites des sauvegardes régulières pour les conserver ou les transférer vers un autre appareil.</p>
         <div className="mt-4 flex flex-wrap gap-2">
-          <button className="btn-outline" onClick={async () => (await import('../lib/export')).exportBackup(await db.books.toArray(), true)}><Download className="size-4" /> Sauvegarde complète (avec images)</button>
-          <button className="btn-outline" onClick={async () => (await import('../lib/export')).exportBackup(await db.books.toArray(), false)}><Download className="size-4" /> Sauvegarde légère</button>
+          <button className="btn-outline" onClick={async () => toast(await (await import('../lib/export')).exportBackup(await db.books.toArray(), true), 'info')}><Download className="size-4" /> Sauvegarde complète (avec images)</button>
+          <button className="btn-outline" onClick={async () => toast(await (await import('../lib/export')).exportBackup(await db.books.toArray(), false), 'info')}><Download className="size-4" /> Sauvegarde légère</button>
           <button className="btn-outline" onClick={() => fileRef.current?.click()}><Upload className="size-4" /> Restaurer</button>
           <input ref={fileRef} type="file" accept="application/json,.json" hidden onChange={async (e) => {
             const f = e.target.files?.[0]; e.target.value = '';

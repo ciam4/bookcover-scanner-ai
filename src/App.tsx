@@ -12,6 +12,7 @@ import { SettingsView } from './components/SettingsView';
 import { ExportDialog } from './components/ExportDialog';
 import { BookEditor } from './components/BookEditor';
 import { useToast } from './components/ui';
+import { isNative } from './lib/save';
 
 export default function App() {
   const toast = useToast();
@@ -36,6 +37,26 @@ export default function App() {
     const onHash = () => { const v = location.hash.slice(1) as View; if (v) setView(v); };
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+
+  // Bouton « retour » d'Android : ferme la fenêtre ouverte, sinon revient à l'accueil, sinon quitte
+  const viewRef = useRef(view);
+  viewRef.current = view;
+  useEffect(() => {
+    if (!isNative()) return;
+    let remove: (() => void) | undefined;
+    import('@capacitor/app').then(({ App: CapApp }) => {
+      CapApp.addListener('backButton', () => {
+        if (document.querySelector('[role=dialog]')) {
+          window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+        } else if (viewRef.current !== 'home') {
+          setView('home');
+        } else {
+          CapApp.exitApp();
+        }
+      }).then((h) => { remove = () => h.remove(); });
+    });
+    return () => remove?.();
   }, []);
 
   const nav = (v: View) => {

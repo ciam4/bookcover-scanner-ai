@@ -26,6 +26,32 @@ npm run preview
 > Déployez `dist/` sur un hébergement HTTPS, puis ouvrez l'adresse sur le téléphone.
 > Sans caméra, les boutons « Importer » et « Prendre une photo » (appareil photo natif) fonctionnent partout.
 
+## Application Android (APK)
+
+À chaque modification de `main`, GitHub Actions compile l'application Android et publie
+**`BookCoverScanner.apk`** dans la Release [« Dernière version Android »](../../releases/tag/android-latest).
+
+1. Sur le téléphone, ouvrez la page de la Release et téléchargez `BookCoverScanner.apk`.
+2. Ouvrez le fichier ; Android demande d'autoriser l'installation depuis le navigateur (ou « Fichiers ») : acceptez.
+3. Lancez **BookCover Scanner** et autorisez la caméra au premier scan.
+
+Dans l'application, les catalogues Excel/Word et les sauvegardes sont enregistrés dans `Documents/BookCoverScanner`
+quand le téléphone le permet, puis le menu de partage s'ouvre (Excel, Word, Drive, WhatsApp, e-mail…).
+
+**Signature et mises à jour.** Sans clé configurée, l'APK est signé avec une clé de débogage différente à chaque
+compilation : pour installer une nouvelle version, il faut d'abord désinstaller l'ancienne, **ce qui efface la bibliothèque**
+(faites une sauvegarde avant). Pour des mises à jour qui s'installent par-dessus, créez une clé une fois :
+
+```bash
+keytool -genkeypair -keystore release.jks -alias bookcover -keyalg RSA -keysize 2048 -validity 10000
+```
+
+puis ajoutez dans *Settings → Secrets and variables → Actions* du dépôt : `ANDROID_KEYSTORE_BASE64`
+(contenu de `base64 -w0 release.jks`), `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` (`bookcover`) et `ANDROID_KEY_PASSWORD`.
+Conservez `release.jks` en lieu sûr : sans elle, plus aucune mise à jour ne pourra s'installer par-dessus.
+
+Compilation locale (Android Studio ou SDK Android installé) : `npm run build && npx cap sync android && cd android && ./gradlew assembleDebug`.
+
 ## Fonctionnalités
 
 | Domaine | Détail |

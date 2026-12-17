@@ -8,7 +8,7 @@ import {
   AlignmentType, BorderStyle, Document, Footer, Header, HeadingLevel, Packer, PageNumber, PageOrientation,
   Paragraph, ShadingType, Table, TableCell, TableRow, TextRun, WidthType, VerticalAlign,
 } from 'docx';
-import { saveAs } from 'file-saver';
+import { saveBlob } from './save';
 import type { Book } from '../types';
 import { formatIsbn } from './isbn';
 import { formatDate, isRTL } from './text';
@@ -270,7 +270,7 @@ export async function buildWord(books: Book[], opt: ExportOptions): Promise<Blob
 
 export async function exportCatalog(books: Book[], format: 'xlsx' | 'docx', opt: ExportOptions) {
   const blob = format === 'xlsx' ? await buildExcel(books, opt) : await buildWord(books, opt);
-  saveAs(blob, `catalogue-livres-${fileStamp()}.${format}`);
+  return saveBlob(blob, `catalogue-livres-${fileStamp()}.${format}`);
 }
 
 // ───────────────────────────── SAUVEGARDE ─────────────────────────────
@@ -286,7 +286,7 @@ export async function exportBackup(books: Book[], withImages: boolean) {
     items.push({ ...rest, cover: withImages && cover ? await blobToDataUrl(cover) : undefined, thumb: withImages && thumb ? await blobToDataUrl(thumb) : undefined });
   }
   const blob = new Blob([JSON.stringify({ app: 'bookcover-scanner', version: 1, exportedAt: new Date().toISOString(), books: items })], { type: 'application/json' });
-  saveAs(blob, `sauvegarde-bibliotheque-${fileStamp()}.json`);
+  return saveBlob(blob, `sauvegarde-bibliotheque-${fileStamp()}.json`);
 }
 
 export async function parseBackup(file: File): Promise<Omit<Book, 'id'>[]> {

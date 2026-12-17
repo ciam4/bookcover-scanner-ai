@@ -37,6 +37,6 @@ body {
 @utility label { @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-navy-500; }
 @utility chip { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium; }
 
-.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+.safe-bottom { padding-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)); }
 @keyframes scanline { 0% { top: 4%; } 50% { top: 92%; } 100% { top: 4%; } }
 .scanline { animation: scanline 2.6s ease-in-out infinite; }

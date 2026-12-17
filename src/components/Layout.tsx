@@ -30,7 +30,7 @@ export function Layout({ view, onNav, onExport, children, queueCount }: {
   return (
     <div className="flex h-full">
       {/* Barre latérale (tablette / ordinateur) */}
-      <aside className="hidden w-64 shrink-0 flex-col bg-navy-900 px-4 py-6 text-white md:flex">
+      <aside className="hidden w-64 shrink-0 flex-col bg-navy-900 px-4 py-6 text-white md:flex" style={{ paddingTop: 'calc(var(--safe-area-inset-top, env(safe-area-inset-top, 0px)) + 1.5rem)' }}>
         <Logo className="px-2" />
         <nav className="mt-10 flex flex-col gap-1">
           {NAV.map(({ id, label, icon: Icon }) => (
@@ -49,7 +49,7 @@ export function Layout({ view, onNav, onExport, children, queueCount }: {
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex items-center justify-between bg-navy-900 px-4 py-3 text-white md:hidden">
+        <header className="flex items-center justify-between bg-navy-900 px-4 py-3 text-white md:hidden" style={{ paddingTop: 'calc(var(--safe-area-inset-top, env(safe-area-inset-top, 0px)) + 0.75rem)' }}>
           <Logo />
           <button onClick={() => onNav('settings')} className="rounded-lg p-2 text-navy-200 hover:bg-white/10" aria-label="Réglages"><Settings className="size-5" /></button>
         </header>

@@ -82,8 +82,8 @@ export function ExportDialog({ open, onClose, books, selectedIds, filteredIds }:
           setBusy(true);
           try {
             const { exportCatalog } = await import('../lib/export');
-            await exportCatalog(list, format, { layout, extraColumns: extra, title: title.trim() || CATALOG_TITLE });
-            toast(`Catalogue ${format === 'xlsx' ? 'Excel' : 'Word'} généré (${list.length} livres).`);
+            const where = await exportCatalog(list, format, { layout, extraColumns: extra, title: title.trim() || CATALOG_TITLE });
+            toast(`Catalogue ${format === 'xlsx' ? 'Excel' : 'Word'} généré (${list.length} livres). ${where}`);
             onClose();
           } catch (e) { toast(`Échec de l'export : ${(e as Error).message}`, 'error'); }
           finally { setBusy(false); }
